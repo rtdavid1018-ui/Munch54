@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MUNCH 54 — Portfolio Club 초대장</title>
-<meta name="description" content="포트폴리오를 함께 만드는 모임, Munch 54에 초대합니다. 매주 디스코드 · 매주 아웃풋 공유 · 취업까지 함께.">
+<meta name="description" content="포트폴리오를 함께 만드는 모임, Munch 54에 초대합니다. 디스코드 미팅 · 매주 아웃풋 공유 · 정보 의무 공유 · 취업까지 함께.">
 <meta name="theme-color" content="#0d0d0d">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MUNCH 54 — Portfolio Club 초대장">
@@ -201,6 +201,36 @@ footer{display:flex;justify-content:space-between;gap:12px;padding-top:22px;font
 @media (max-width:979px){
   .qr{width:92px}
 }
+
+/* ---------- refinements ---------- */
+::selection{background:var(--ink);color:var(--paper)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-top{display:flex;justify-content:space-between;padding-bottom:2.6cqw;margin-bottom:5cqw;border-bottom:1px solid rgba(232,229,215,.22);font-family:var(--display);font-stretch:110%;font-size:11px;font-weight:600;letter-spacing:.1em;color:rgba(232,229,215,.55)}
+.ticker{margin-top:14px;overflow:hidden;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:7px 0;white-space:nowrap}
+.ticker-in{display:inline-flex;gap:0}
+.ticker span{font-family:var(--display);font-stretch:112%;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding-right:22px}
+.ticker span::after{content:"✳";margin-left:22px;font-weight:400}
+@media (prefers-reduced-motion:no-preference){.ticker-in{animation:tick 38s linear infinite}}
+@keyframes tick{to{transform:translateX(-50%)}}
+.sec-head .num i{font-style:normal;color:var(--mute);font-weight:500}
+.step-link{text-decoration:none;background:var(--ink);color:var(--paper);transition:background .2s}
+.step-link span{color:rgba(232,229,215,.65)!important}
+.step-link:hover{background:#262626}
+.rule{transition:background .25s ease}
+.chips li{transition:background .2s,color .2s}
+.chips li:hover{background:var(--ink);color:var(--paper)}
+.venue{margin-top:16px}
+@media (min-width:980px){
+  .steps{grid-template-columns:1fr 1fr 1fr}
+  .step{grid-template-columns:1fr;gap:14px;padding:18px;align-content:start}
+  .right{position:relative}
+  .right::before,.right::after{content:"";position:absolute;left:-15px;width:28px;height:28px;border-radius:50%;background:#0d0d0d}
+  .right::before{top:calc(var(--tp) * -1 - 14px)}
+  .right::after{bottom:calc(var(--tp) * -1 - 14px)}
+  .ticket{--tp:44px}
+}
+@media (min-width:1280px){.ticket{--tp:52px}}
 </style>
 </head>
 <body>
@@ -209,12 +239,20 @@ footer{display:flex;justify-content:space-between;gap:12px;padding-top:22px;font
   <!-- ============ LEFT : ticket ============ -->
   <div class="left">
     <header class="hero" aria-label="Munch 54 Portfolio Club 초대장">
-      <h1><span>Munch 54</span><span>Portfolio</span><span>Club</span></h1>
+      <div>
+        <div class="hero-top rise d1"><span>№ 054</span><span>S/01 — 2026</span></div>
+        <h1><span>Munch 54</span><span>Portfolio</span><span>Club</span></h1>
+      </div>
       <div class="hero-foot rise d3">
         <p class="sub"><b>포트폴리오를 함께 만드는 모임</b>에<br>당신을 초대합니다.</p>
         <span class="corner">INVITATION<br>ADMIT FOUR</span>
       </div>
     </header>
+
+    <div class="ticker rise d2" aria-hidden="true"><div class="ticker-in">
+      <span>Portfolio</span><span>Feedback</span><span>Reference</span><span>Discord</span><span>Figma</span><span>Exhibition</span><span>Hired</span><span>Omakase</span>
+      <span>Portfolio</span><span>Feedback</span><span>Reference</span><span>Discord</span><span>Figma</span><span>Exhibition</span><span>Hired</span><span>Omakase</span>
+    </div></div>
 
     <p class="venue rise d2">Munch 54 — Portfolio Club, Season 01</p>
 
@@ -248,10 +286,10 @@ footer{display:flex;justify-content:space-between;gap:12px;padding-top:22px;font
   <div class="right">
 
     <section class="reveal" id="about">
-      <div class="sec-head"><span class="lbl">About</span><span class="num">01</span></div>
+      <div class="sec-head"><span class="lbl">About</span><span class="num">01<i> / 05</i></span></div>
       <h2>Build Together,<br>Get Hired.</h2>
       <p class="ko">포트폴리오를 만드는 모든 과정을 함께 공유합니다.</p>
-      <p class="lead">혼자 만들면 길어지는 포트폴리오, 같이 만들면 끝까지 갑니다. 기획부터 완성까지 <b>매주 서로의 과정을 보고, 평가하고, 자극받으며</b> 취업까지 함께 가는 모임이에요.</p>
+      <p class="lead">혼자 만들면 길어지는 포트폴리오, 같이 만들면 끝까지 갑니다. 기획부터 완성까지 <b>서로의 과정을 보고, 평가하고, 자극받으며</b> 취업까지 함께 가는 모임이에요.</p>
       <div class="why">
         <span class="lbl">Why you — 선별 기준</span>
         <p class="why-t">이번 멤버는 <b>감도가 높고</b>, <b>서로의 단점을 보완해줄 수 있는</b> 사람들로 구성했어요.</p>
@@ -267,12 +305,12 @@ footer{display:flex;justify-content:space-between;gap:12px;padding-top:22px;font
     </section>
 
     <section class="reveal" id="rules">
-      <div class="sec-head"><span class="lbl">How we work</span><span class="num">02</span></div>
+      <div class="sec-head"><span class="lbl">How we work</span><span class="num">02<i> / 05</i></span></div>
       <h2>Four Rules</h2>
       <div class="rules">
         <div class="rule">
           <span class="k">A</span>
-          <h3>가볍게, 디스코드 미팅 <span class="tag">Weekly</span></h3>
+          <h3>가볍게, 디스코드 미팅 <span class="tag">Flexible</span></h3>
           <p>일주일에 한 번 디스코드에서 만나 진행 상황을 공유하고 서로 피드백해요. 부담 없이 가볍게 하는 게 원칙이라, 모두 합의하면 <b>격주나 한 달에 한 번</b>으로 늘릴 수 있어요.</p>
           <a class="inline-link" href="https://discord.gg/tD7w97pTz" target="_blank" rel="noopener">디스코드 서버 들어가기 ↗</a>
         </div>
@@ -307,7 +345,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding-top:22px;font
     </section>
 
     <section class="reveal" id="figma">
-      <div class="sec-head"><span class="lbl">Workspace</span><span class="num">03</span></div>
+      <div class="sec-head"><span class="lbl">Workspace</span><span class="num">03<i> / 05</i></span></div>
       <h2>Our Figma</h2>
       <p class="lead">모든 과정과 아웃풋, 공유 자료는 결국 <b>하나의 피그마 파일</b>로 모여요.</p>
       <div class="fig">
@@ -341,12 +379,13 @@ footer{display:flex;justify-content:space-between;gap:12px;padding-top:22px;font
     </section>
 
     <section class="reveal" id="rsvp">
-      <div class="sec-head"><span class="lbl">RSVP</span><span class="num">04</span></div>
+      <div class="sec-head"><span class="lbl">RSVP</span><span class="num">04<i> / 05</i></span></div>
       <h2>Reply on<br>KakaoTalk</h2>
-      <p class="lead">초대장을 받았다면, <b>카톡으로 두 가지</b>만 알려주세요.</p>
+      <p class="lead">초대장을 받았다면, <b>카톡으로 두 가지</b>를 알려주고 디스코드 서버에 들어와 주세요.</p>
       <div class="steps">
         <div class="step"><div><b>참가 여부</b><span>함께할지 알려주세요.</span></div></div>
         <div class="step"><div><b>원하는 시간대</b><span>디스코드 미팅이 가능한 요일과 시간.</span></div></div>
+        <a class="step step-link" href="https://discord.gg/tD7w97pTz" target="_blank" rel="noopener"><div><b>디스코드 입장 ↗</b><span>링크 눌러 서버에 미리 들어와 주세요.</span></div></a>
       </div>
       <div class="kakao">
         <span class="lbl">Example</span>
@@ -358,7 +397,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding-top:22px;font
     </section>
 
     <section class="reveal" id="ot">
-      <div class="sec-head"><span class="lbl">Before OT</span><span class="num">05</span></div>
+      <div class="sec-head"><span class="lbl">Before OT</span><span class="num">05<i> / 05</i></span></div>
       <h2>Intro<br>Yourself</h2>
       <p class="lead">첫 OT에서 <b>짧게 자기소개</b>해요. 길게 준비할 필요 없이 아래 다섯 가지만 생각해 와 주세요.</p>
       <ol class="intro">
